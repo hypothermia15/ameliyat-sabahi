@@ -1,0 +1,26 @@
+name: Klinik İçerik veya Etkileşim Düzeltmesi
+description: Psikotrop preoperatif önerileri veya anestezi tepsisi etkileşimleriyle ilgili düzeltme önerin
+title: "[Klinik Düzeltme] "
+labels: ["klinik-duzeltme"]
+body:
+  - type: input
+    id: ilac
+    attributes:
+      label: İlgili psikotrop ilaç / anestezi ajanı
+      placeholder: "Örn. Lityum (majör cerrahi) veya Tramadol"
+    validations:
+      required: true
+  - type: textarea
+    id: aciklama
+    attributes:
+      label: Mevcut öneri ve önerilen değişiklik
+      placeholder: "Gerçek hasta bilgisi girmeyin."
+    validations:
+      required: true
+  - type: textarea
+    id: kaynak
+    attributes:
+      label: Kaynak / Kılavuz (SPAQI 2022 veya güncel uzlaşı / DOI)
+      placeholder: "DOI veya kılavuz bölümü"
+    validations:
+      required: true
