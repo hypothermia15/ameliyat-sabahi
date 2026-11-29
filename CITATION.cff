@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+message: "Bu etkileşimli eğitim aracını kullanırsanız lütfen aşağıdaki gibi atıf yapın."
+title: "Ameliyat Sabahı: Psikotrop İlaç Kullanan Hastada Ameliyat Öncesi Yönetim"
+authors:
+  - family-names: "Usta"
+    given-names: "Miraç Barış"
+    affiliation: "Ondokuz Mayıs University, Faculty of Medicine, Department of Child and Adolescent Psychiatry"
+    orcid: "https://orcid.org/0000-0002-1573-3165"
+date-released: 2026-11-24
+url: "https://hypothermia15.github.io/ameliyat-sabahi/"
+repository-code: "https://github.com/hypothermia15/ameliyat-sabahi"
+abstract: "Psikotrop ilaç kullanan hastada ameliyat öncesi yönetim için hekimlere ve asistanlara yönelik etkileşimli eğitim aracı: karar oyunu, anestezi tepsisi, hızlı tur ve konsültasyon notu üretici."
+keywords:
+  - psychopharmacology
+  - perioperative
+  - anesthesiology
+  - psychiatry
+  - medical-education
+  - interactive
+  - turkish
