@@ -41,4 +41,4 @@ Sözcük eşleştirmesi bir kolaylıktır, klinik bir etkileşim veritabanı de�
 
 ## Lisans
 
-Henüz bir lisans seçilmedi. Lisans eklenene kadar tüm hakları yazarında saklıdır.
+© 2026 Miraç Barış Usta. Tüm hakları saklıdır; ayrıntılar için [LICENSE](LICENSE).
