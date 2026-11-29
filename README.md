@@ -4,6 +4,8 @@ Psikotrop ilaç kullanan hastada ameliyat öncesi yönetim için eğitim sayfas�
 
 Canlı sayfa: https://hypothermia15.github.io/ameliyat-sabahi/
 
+![Önizleme](og-image.png)
+
 Yazar: Doç. Dr. Miraç Barış Usta (çocuk ve ergen psikiyatrisi), 2026.
 
 ## Bölümler
@@ -42,3 +44,9 @@ Sözcük eşleştirmesi bir kolaylıktır, klinik bir etkileşim veritabanı de�
 ## Lisans
 
 © 2026 Miraç Barış Usta. Tüm hakları saklıdır; ayrıntılar için [LICENSE](LICENSE).
+
+---
+
+## About (English)
+
+**Ameliyat Sabahı** (*Surgery Morning*) is a Turkish teaching page for physicians and residents on the preoperative management of psychotropic medicines. It has three tabs: a fictional patient case (a morning decision for each drug, an anaesthesia tray that surfaces interaction warnings, and a draft consultation note), a 40-card continue-or-stop drill, and a stand-alone consultation-note builder. The clinical sentences come unchanged from the author's consultation template, which is based on the SPAQI consensus statement (Oprea et al., *Mayo Clin Proc* 2022). Keyword matching is a convenience, not an interaction database, and the page stores no patient data. Created by Assoc. Prof. Miraç Barış Usta (Ondokuz Mayıs University). Live site: [hypothermia15.github.io/ameliyat-sabahi](https://hypothermia15.github.io/ameliyat-sabahi/).
