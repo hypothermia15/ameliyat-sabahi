@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'ameliyat-sabahi-v3';
+const CACHE = 'ameliyat-sabahi-v5';
 const ASSETS = [
   './',
   './index.html',

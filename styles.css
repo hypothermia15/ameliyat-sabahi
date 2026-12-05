@@ -24,7 +24,7 @@ html[data-tema="dark"]{
 }
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;font-size:16px;background:var(--zemin);color-scheme:light}
+html{-webkit-text-size-adjust:100%;font-size:16px;background:var(--zemin);color-scheme:light;overflow-x:clip}
 html[data-tema="dark"]{color-scheme:dark}
 html[data-yazi="kucuk"]{font-size:14.5px}
 html[data-yazi="orta"]{font-size:16px}
@@ -86,6 +86,7 @@ button:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-vi
 .kucuk{font-size:.82rem;color:var(--soluk);margin:6px 0}
 .bos{color:var(--soluk)}
 .iki{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.36fr);gap:22px;align-items:start}
+.iki>*{min-width:0}
 .sol{display:grid;gap:16px;position:sticky;top:64px}
 .ana{font:inherit;font-weight:700;color:var(--zemin);background:var(--yazi);border:2px solid transparent;border-radius:11px;padding:9px 17px;cursor:pointer;margin:6px 8px 0 0;min-height:42px}
 .ana:disabled{opacity:.4;cursor:not-allowed}
@@ -204,6 +205,13 @@ button:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-vi
 .ref-alt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
 .nota-ekle{font:inherit;font-size:.82rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid var(--cizgi);background:var(--zemin);color:var(--yazi);cursor:pointer;min-height:36px}
 .nota-ekle[aria-pressed="true"]{background:var(--ana);color:var(--zemin);border-color:var(--ana)}
+.farma-bag{font-size:.78rem;font-weight:700;color:var(--ana);text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ana) 35%,transparent);background:var(--ana-z);white-space:nowrap}
+.farma-bag:hover{text-decoration:underline}
+.sablon-serit{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px;padding:9px 11px;border-radius:12px;background:var(--zemin);border:1px dashed var(--cizgi)}
+.sablon-etiket{font-size:.78rem;font-weight:800;color:var(--soluk);margin-inline-end:2px}
+.eko-serit{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.eko-bag{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;font-weight:700;color:var(--ana);background:var(--ana-z);border:1px solid color-mix(in srgb,var(--ana) 35%,transparent);border-radius:999px;padding:6px 12px;text-decoration:none}
+.eko-bag:hover{text-decoration:underline}
 
 /* ── Hızlı Tur ── */
 .hizli{max-width:740px;margin:0 auto;text-align:center}
@@ -219,6 +227,7 @@ button:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-vi
 
 /* ── Not Üretici ── */
 .not-ozet-serit{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.not-ozet-serit .rozet{white-space:normal}
 .not-ust{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.not-ust .ana{margin:0}
 .kopya-durum{font-size:.86rem;color:var(--ok);font-weight:700}
 .not{display:block;width:100%;font:14px/1.52 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--yazi);background:var(--zemin);border:1px solid var(--cizgi);border-radius:12px;padding:12px;resize:vertical}

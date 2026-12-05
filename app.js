@@ -525,7 +525,12 @@
         });
         ekleBtn.dataset.ilacId = y.id;
         ekleBtn.setAttribute('aria-pressed', String(N.ilac.has(y.id)));
-        alt.append(ekleBtn);
+        const farmaBag = el('a', 'farma-bag', 'Farmakoloji ↗');
+        farmaBag.href = 'https://hypothermia15.github.io/psikofarmarehber/#/ilac/' + encodeURIComponent(y.id);
+        farmaBag.target = '_blank';
+        farmaBag.rel = 'noopener';
+        farmaBag.title = y.ad + ' — Psikofarmakoloji Rehberi monografisi (yarı ömür, CYP450, pediatrik onay)';
+        alt.append(ekleBtn, farmaBag);
         kart.append(alt);
         izg.append(kart);
       });
@@ -578,18 +583,35 @@
   }
 
   // ── 4. Not üretici ──
+  const HIZLI_SABLONLAR = [
+    { ad: 'Pediatrik DEHB + SSRI', ilaclar: ['metilfenidat', 'sertralin'], tur: 'minor' },
+    { ad: 'Bipolar Majör Cerrahi', ilaclar: ['lityum', 'ketiapin'], tur: 'major' },
+    { ad: 'Dirençli Psikoz', ilaclar: ['klozapin', 'valproat'], tur: 'major' },
+    { ad: 'DEHB Polifarmasi', ilaclar: ['atomoksetin', 'guanfasin', 'risperidon'], tur: 'minor' }
+  ];
   function cizNot() {
     govde.textContent = ''; const alan = el('div', 'iki'); govde.append(alan);
     const sol = el('section', 'kutu'); sol.append(el('h2', null, 'İlaçları seçin'));
+    const sablonBar = el('div', 'sablon-serit');
+    sablonBar.append(el('span', 'sablon-etiket', 'Hızlı şablonlar:'));
+    HIZLI_SABLONLAR.forEach(s => {
+      const sb = dugme('filtre-hap', s.ad, () => {
+        N.ilac.clear();
+        s.ilaclar.forEach(id => N.ilac.add(id));
+        if (s.tur) N.tur = s.tur;
+        cizNot();
+      });
+      sablonBar.append(sb);
+    });
     const turKap = el('div'), sag = el('section', 'kutu');
     const yaz = () => {
       notSayacGuncelle();
       turKap.textContent = ''; turKap.append(turSecici(N.tur, t => { N.tur = t; yaz(); }));
       sag.textContent = ''; sag.append(el('h2', null, 'Konsültasyon notu'));
-      if (!N.ilac.size) sag.append(el('p', 'bos', 'Not, ilaç seçtikçe burada oluşur. 72 saat şeması sekmesinden de ilaç ekleyebilirsiniz.'));
+      if (!N.ilac.size) sag.append(el('p', 'bos', 'Not, ilaç seçtikçe burada oluşur. Üstteki hızlı şablonlardan birini seçebilir veya 72 saat şeması sekmesinden ilaç ekleyebilirsiniz.'));
       else sag.append(notKutusu([...N.ilac], N.tur));
     };
-    sol.append(turKap, el('p', 'kucuk', 'İşlem türü yalnızca lityum önerisini değiştirir.'), ilacSecici(N.ilac, yaz), dugme('bag', 'Seçimi temizle', () => { N.ilac.clear(); cizNot(); }));
+    sol.append(sablonBar, turKap, el('p', 'kucuk', 'İşlem türü yalnızca lityum önerisini değiştirir.'), ilacSecici(N.ilac, yaz), dugme('bag', 'Seçimi temizle', () => { N.ilac.clear(); cizNot(); }));
     alan.append(sol, sag); yaz();
   }
 
@@ -658,12 +680,31 @@
   });
 
   VERI.notlar.forEach(n => $('notlar').append(el('li', null, n)));
-  { const p = $('kaynak'), a = el('a', null, 'doi:' + VERI.kaynak.doi); a.href = 'https://doi.org/' + VERI.kaynak.doi; a.target = '_blank'; a.rel = 'noopener'; p.append(VERI.kaynak.tam + ' ', a); }
+  {
+    const p = $('kaynak'), a = el('a', null, 'doi:' + VERI.kaynak.doi);
+    a.href = 'https://doi.org/' + VERI.kaynak.doi; a.target = '_blank'; a.rel = 'noopener';
+    p.append(VERI.kaynak.tam + ' ', a);
+    const eko = el('div', 'eko-serit');
+    const e1 = el('a', 'eko-bag', '🧠 ÇRS Soru Bankası · K-L & Perioperatif Panosu ↗');
+    e1.href = 'https://hypothermia15.github.io/crs-soru-bankasi/#pano/kl_uyku-8'; e1.target = '_blank'; e1.rel = 'noopener';
+    const e2 = el('a', 'eko-bag', '💊 Psikofarmakoloji Rehberi (Yarı Ömür & CYP450) ↗');
+    e2.href = 'https://hypothermia15.github.io/psikofarmarehber/'; e2.target = '_blank'; e2.rel = 'noopener';
+    eko.append(e1, e2);
+    p.insertAdjacentElement('afterend', eko);
+  }
   const ilk = (location.hash || '').slice(1);
-  if (['sema', 'hizli', 'not'].includes(ilk)) {
+  if (['oyun', 'sema', 'hizli', 'not'].includes(ilk)) {
     sekme = ilk;
     document.querySelectorAll('.sekme button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.sekme === ilk)));
   }
+  window.addEventListener('hashchange', () => {
+    const h = (location.hash || '').slice(1);
+    if (['oyun', 'sema', 'hizli', 'not'].includes(h) && h !== sekme) {
+      sekme = h;
+      document.querySelectorAll('.sekme button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.sekme === h)));
+      ciz();
+    }
+  });
   notSayacGuncelle();
   ciz();
 })();
