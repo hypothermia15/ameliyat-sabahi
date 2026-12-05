@@ -1,11 +1,12 @@
 'use strict';
-const CACHE = 'ameliyat-sabahi-v2';
+const CACHE = 'ameliyat-sabahi-v3';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './veri.js',
   './app.js',
+  './assets/img/kapak-levha.jpg',
   './favicon.svg',
   './manifest.webmanifest',
   './icon-192.png',

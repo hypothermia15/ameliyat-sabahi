@@ -4,32 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ameliyat Sabahı · Psikotrop İlaçların Preoperatif Yönetimi</title>
-<meta name="description" content="Psikotrop ilaç kullanan hastada ameliyat öncesi yönetim: karar oyunu, anestezi tepsisi etkileşimleri, hızlı tur ve konsültasyon notu üretici. Hekimler içindir.">
+<meta name="description" content="Psikotrop ilaç kullanan hastada ameliyat öncesi yönetim: 72 saat şeması, 39 ilaç hızlı referansı, karar oyunu, anestezi tepsisi etkileşimleri, hızlı tur ve konsültasyon notu üretici. Hekimler içindir.">
 <meta name="author" content="Miraç Barış Usta">
 <meta name="theme-color" content="#0d6b6e">
 <link rel="canonical" href="https://hypothermia15.github.io/ameliyat-sabahi/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:title" content="Ameliyat Sabahı · Psikotrop İlaçların Preoperatif Yönetimi">
-<meta property="og:description" content="Psikotrop ilaç kullanan hastada ameliyat öncesi yönetim: karar oyunu, anestezi tepsisi, hızlı tur ve konsültasyon notu üretici (SPAQI 2022).">
+<meta property="og:description" content="39 psikotrop ilaç için 72 saat şeması, karar oyunu, anestezi tepsisi etkileşimleri, hızlı tur ve konsültasyon notu üretici (SPAQI 2022).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hypothermia15.github.io/ameliyat-sabahi/">
 <meta property="og:image" content="https://hypothermia15.github.io/ameliyat-sabahi/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
+<div class="arac-cubuk">
+  <div class="arac-ic">
+    <span class="arac-marka">Ameliyat Sabahı · 39 İlaç · SPAQI 2022</span>
+    <div class="arac-kontroller">
+      <button type="button" class="hizli-ara-btn" id="hizli-ara-btn" title="İlaç ara (Ctrl+K veya /)">⌕ İlaç ara <kbd>/</kbd></button>
+      <div class="tema-sec" role="group" aria-label="Okuma teması">
+        <button type="button" data-tema="light" aria-pressed="true" title="Açık tema">☀ Açık</button>
+        <button type="button" data-tema="sepia" aria-pressed="false" title="Sepya tema">◐ Sepya</button>
+        <button type="button" data-tema="dark" aria-pressed="false" title="Koyu tema">☾ Koyu</button>
+      </div>
+      <div class="yazi-sec" role="group" aria-label="Yazı boyutu">
+        <button type="button" data-yazi="kucuk" aria-pressed="false" title="Küçük yazı">A−</button>
+        <button type="button" data-yazi="orta" aria-pressed="true" title="Normal yazı">Aa</button>
+        <button type="button" data-yazi="buyuk" aria-pressed="false" title="Büyük yazı">A+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <header class="ust">
-  <p class="etiket">Hekimler ve asistanlar için</p>
-  <h1>Ameliyat Sabahı</h1>
-  <p class="giris">Psikotrop ilaç kullanan hasta ameliyata giriyor. Hangi ilaç sürer, hangisi o sabah verilmez, anestezi tepsisindeki hangi ilaç neyle çakışır?</p>
+  <div class="hero-izgara">
+    <div class="hero-metin">
+      <p class="etiket">Hekimler ve asistanlar için · SPAQI 2022</p>
+      <h1>Ameliyat Sabahı</h1>
+      <p class="giris">Psikotrop ilaç kullanan hasta ameliyata giriyor. Hangi ilaç sürer, hangisi o sabah verilmez, anestezi tepsisindeki hangi ilaç neyle çakışır?</p>
+      <div class="hero-ozet" id="hero-ozet" aria-label="Öneri özeti"></div>
+    </div>
+    <figure class="hero-levha">
+      <img src="assets/img/kapak-levha.jpg" alt="Ameliyat sabahı perioperatif psikofarmakoloji illüstrasyonu: sabah ışığı altında pirinç saat, 72 saat zaman yayları, klinik hazırlık tepsisi ve adaçayı dalı" width="1200" height="675" decoding="async">
+      <figcaption>72 Saat Önce → Ameliyat Sabahı → Anestezi Tepsisi → Konsültasyon Notu</figcaption>
+    </figure>
+  </div>
+
   <p class="uyari"><strong>Bu sayfa bir eğitim aracıdır, hekimler içindir.</strong> Öneriler bir uzman uzlaşısına dayanır, bağlayıcı kılavuz değildir ve erişkin literatüründen gelir. Hasta ve yakınları ilaç kararını bu sayfaya göre vermemeli, hekimine danışmalıdır. Sayfaya gerçek hasta bilgisi girilmez.</p>
+
   <nav class="sekme" aria-label="Bölümler">
     <button type="button" data-sekme="oyun" aria-pressed="true">Ameliyat sabahı</button>
+    <button type="button" data-sekme="sema" aria-pressed="false">72 saat şeması &amp; 39 ilaç</button>
     <button type="button" data-sekme="hizli" aria-pressed="false">Sürdür mü, kes mi?</button>
-    <button type="button" data-sekme="not" aria-pressed="false">Not üretici</button>
+    <button type="button" data-sekme="not" aria-pressed="false">Not üretici <span class="sekme-sayac" id="not-sayac" hidden>0</span></button>
   </nav>
 </header>
 
@@ -46,7 +77,7 @@
 </section>
 <noscript><p class="uyari">Sayfanın çalışması için JavaScript gerekir.</p></noscript>
 <script src="veri.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('./sw.js').catch(function () {}); }</script>
 </body>
 </html>
