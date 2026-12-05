@@ -37,6 +37,9 @@ h1,h2,h3{line-height:1.2;margin:0}
 /* ── Üst yardımcı çubuk ── */
 .arac-cubuk{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--zemin) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--cizgi)}
 .arac-ic{max-width:1140px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.arac-sol{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.arac-geri{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;border:1px solid var(--cizgi);background:var(--yuzey);color:var(--yazi);font-size:.78rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.arac-geri:hover{border-color:var(--ana);color:var(--ana)}
 .arac-marka{font-size:.8rem;font-weight:700;letter-spacing:.03em;color:var(--soluk)}
 .arac-kontroller{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .hizli-ara-btn{display:inline-flex;align-items:center;gap:6px;background:var(--yuzey);border:1px solid var(--cizgi);color:var(--yazi);font:inherit;font-size:.78rem;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer;min-height:34px}
